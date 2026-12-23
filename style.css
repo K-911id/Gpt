@@ -71,3 +71,42 @@
 @keyframes lanternSway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
 @keyframes petalDrift{from{translate:0 0;opacity:.55}to{translate:12px -9px;opacity:1}}
 @media(prefers-reduced-motion:reduce){.starfall-details *{animation:none!important}}
+
+
+/* NEBULA 0.7 — original illustrated companion + quest progression */
+.scene-art .mochi-svg{opacity:0!important;pointer-events:none!important}
+.mochi-actor{
+ position:absolute;z-index:3;left:47.5%;top:56%;width:clamp(118px,13vw,205px);
+ height:clamp(150px,25vh,245px);transform:translateX(-50%);
+ display:grid;place-items:end center;cursor:pointer;touch-action:manipulation;
+ filter:drop-shadow(0 12px 12px #35465a55);
+ animation:mochiIdle 3.1s ease-in-out infinite;
+}
+.mochi-actor img{width:100%;height:100%;object-fit:contain;object-position:center bottom;pointer-events:none}
+.mochi-actor:focus-visible{outline:2px solid #fff3c8;outline-offset:4px;border-radius:40%}
+.mochi-actor.is-waving{animation:mochiWave .7s ease-in-out 2}
+.mochi-actor.is-dancing{animation:mochiDanceNew .42s ease-in-out 5}
+.mochi-actor.is-resting{animation:mochiRestNew 2s ease-in-out}
+.mochi-actor.is-walking{animation:mochiWalk .34s ease-in-out 3}
+@keyframes mochiIdle{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -8px;rotate:1deg}}
+@keyframes mochiWave{0%,100%{translate:0 0;rotate:0}35%{translate:0 -12px;rotate:-8deg}70%{translate:0 -3px;rotate:8deg}}
+@keyframes mochiDanceNew{0%,100%{translate:0 0;rotate:0}50%{translate:0 -24px;rotate:9deg;scale:1.04}}
+@keyframes mochiRestNew{0%,100%{translate:0 0;scale:1}50%{translate:0 8px;scale:.94}}
+@keyframes mochiWalk{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -7px;rotate:2deg}}
+.avatar{display:grid;place-items:center;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:contain;object-position:center bottom}
+.quest-card{margin-top:14px;padding:13px 12px 11px;border:1px solid #fff3;border-radius:15px;background:linear-gradient(145deg,#ffffff12,#101b3c32);box-shadow:inset 0 1px #ffffff12}
+.quest-title{display:flex;align-items:center;gap:7px;font-size:9px;font-weight:900;letter-spacing:1.3px;color:#ffe6b6}
+.quest-title span{font-size:15px}
+.quest-copy{margin:7px 0 12px!important;font-size:11px;line-height:1.45;color:#d7d9ec}
+.quest-task{padding:9px 0;border-top:1px solid #fff2}
+.quest-task>div:first-child{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#f8f2ff}
+.quest-task b{color:#ffe2a4;font-variant-numeric:tabular-nums}
+.quest-track{height:5px;margin:7px 0 8px;border-radius:10px;background:#ffffff25;overflow:hidden}
+.quest-track i{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#9ed9c6,#ffe2a4);transition:width .35s}
+.quest-task button{width:100%;padding:7px 9px;border:1px solid #fff3;border-radius:9px;background:#f4dba9;color:#39405d;font:800 10px 'DM Sans',sans-serif;cursor:pointer}
+.quest-task button:disabled{opacity:.38;cursor:not-allowed}
+.left-panel{max-height:calc(100vh - 150px);overflow:auto;scrollbar-width:thin;scrollbar-color:#ffffff30 transparent}
+.left-panel::-webkit-scrollbar{width:4px}
+.left-panel::-webkit-scrollbar-thumb{background:#ffffff30;border-radius:8px}
+@media(max-width:760px){.mochi-actor{left:49%;top:57%;width:clamp(105px,25vw,160px);height:clamp(140px,28vh,200px)}.left-panel{max-height:calc(100vh - 165px)}.quest-card{padding:9px}}
