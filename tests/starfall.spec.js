@@ -17,10 +17,9 @@ test('Starfall loads without browser errors and key controls work', async ({ pag
   await expect(page.locator('#energyText')).toHaveText('95%');
 
   await page.locator('.flower-hit-target').first().click();
-  console.log('QA_STEP bloom-two');
   console.log('QA_STEP bloom-one');
   await expect(page.locator('#bloomCount')).toHaveText('1');
-  await page.locator('.svg-flower').first().click();
+  await page.locator('.flower-hit-target').first().click();
   await expect(page.locator('#bloomCount')).toHaveText('1');
 
   await page.locator('#cycleBtn').click();
