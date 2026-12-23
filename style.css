@@ -49,3 +49,6 @@
 #observatory{transition:filter .5s}
 #observatory.restored{filter:drop-shadow(0 0 18px #ffe7a8) brightness(1.18)}
 #observatory.restored rect[fill="#ffe9b9"]{fill:#fff8d2}
+
+/* QA fix: SVG flower groups must remain hit-testable in Chromium/Lively. */
+.scene-art .svg-flower,.scene-art .svg-flower *{pointer-events:all;cursor:pointer}
