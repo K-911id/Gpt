@@ -6,6 +6,7 @@ on:
       - 'index.html'
       - 'style.css'
       - 'main.js'
+      - 'assets/**'
       - '.github/workflows/build-lively.yml'
   workflow_dispatch:
 permissions:
@@ -26,6 +27,7 @@ jobs:
         run: |
           mkdir -p dist/nebula-starfall
           cp index.html style.css main.js dist/nebula-starfall/
+          cp -R assets dist/nebula-starfall/assets
           cat > dist/nebula-starfall/LivelyInfo.json <<'JSON'
           {
             "AppVersion": "2.1.0.0",
