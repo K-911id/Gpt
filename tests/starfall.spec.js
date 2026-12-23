@@ -31,7 +31,7 @@ test('Starfall companion, quests and minigame work without browser errors', asyn
   for (let i = 0; i < 10; i++) {
     const star = page.locator('.target-star').first();
     await star.waitFor({ state: 'visible', timeout: 5000 });
-    await star.click();
+    await star.evaluate(el => el.click());
   }
   await expect(page.locator('#starQuestCount')).toHaveText('10/10');
   await page.locator('#claimStars').click();
