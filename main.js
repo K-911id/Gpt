@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const defaults={dust:0,cloud:0,bloom:0,energy:82,day:1,phase:0,unlocked:false};
+const defaults={dust:0,cloud:0,bloom:0,energy:82,day:1,phase:0,unlocked:false,flowers:[]};
 let state={...defaults};try{state={...defaults,...JSON.parse(localStorage.getItem('nebula-starfall-save')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('nebula-starfall-save',JSON.stringify(state))}catch{}};
 const toast=message=>{const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('show'),2100)};
@@ -79,5 +79,37 @@ $('soundBtn').addEventListener('click',toggleAudio);
 // Cloud wisps arrive occasionally while the world is open.
 const ambient=setInterval(()=>{if(document.hidden)return;state.cloud++;render();save();toast('A cloud wisp drifted into your pocket ☁')},60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioOn){toggleAudio()}});
+
+// Click-to-move: Mochi walks to a point on the island instead of staying fixed.
+const island=$('game').querySelector('.main-island');
+island.addEventListener('click',e=>{
+  if(e.target.closest('button,.character,.flower,.observatory,.house'))return;
+  const rect=island.getBoundingClientRect();
+  const x=Math.max(8,Math.min(88,((e.clientX-rect.left)/rect.width)*100));
+  const c=$('character');c.style.left=x+'%';c.classList.add('walk');
+  $('mood').textContent='Exploring Starfall';journal('Mochi is exploring a new corner of the island.');
+  setTimeout(()=>c.classList.remove('walk'),900);
+});
+// Each flower can be gathered once per in-game day.
+document.querySelectorAll('.flower').forEach((flower,index)=>{
+  flower.setAttribute('role','button');flower.setAttribute('tabindex','0');
+  const gather=()=>{
+    const key=state.day+':'+index;
+    if(state.flowers.includes(key)){toast('This little bloom has already been gathered today.');return}
+    state.flowers.push(key);state.bloom++;flower.classList.add('picked');
+    toast('+1 Bloom added to your pocket 🌸');journal('You gathered a tiny Starfall bloom. It smells like warm sunlight.');
+    render();save();
+  };
+  flower.addEventListener('click',e=>{e.stopPropagation();gather()});
+  flower.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gather()}});
+});
+if(state.flowers.length){document.querySelectorAll('.flower').forEach((f,i)=>{if(state.flowers.includes(state.day+':'+i))f.classList.add('picked')})}
+// A meteor glides across the sky at night; it is purely decorative and does not block input.
+let meteorTimer=null;
+const meteor=()=>{
+  if(state.phase!==2||document.hidden)return;
+  const m=document.createElement('i');m.className='meteor';$('sky').appendChild(m);setTimeout(()=>m.remove(),1700);
+};
+meteorTimer=setInterval(meteor,9500);
 render();
 })();
