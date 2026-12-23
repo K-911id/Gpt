@@ -6,7 +6,7 @@ test('Starfall companion, quests and minigame work without browser errors', asyn
   await page.goto('/');
   await expect(page).toHaveTitle(/NEBULA 0.7/);
   await expect(page.locator('#mochiActor')).toBeVisible();
-  await expect(page.locator('#mochiActor img')).toHaveJSProperty('complete', true);
+  await expect.poll(() => page.locator('#mochiActor img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
   await expect(page.locator('.svg-flower')).toHaveCount(3);
   await expect(page.locator('#energyText')).toHaveText('82%');
 
@@ -36,6 +36,7 @@ test('Starfall companion, quests and minigame work without browser errors', asyn
   await expect(page.locator('#starQuestCount')).toHaveText('10/10');
   await page.locator('#claimStars').click();
   await expect(page.locator('#dust')).toHaveText('42');
+  await page.locator('#endGame').click();
   await page.locator('#unlockBtn').click();
   await expect(page.locator('#buildingStatus')).toHaveText('The stars have a home again');
 
