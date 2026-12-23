@@ -22,6 +22,7 @@ test('Starfall loads without browser errors and key controls work', async ({ pag
   });
   console.log('FLOWER_PROBE', JSON.stringify(flowerProbe));
   await page.locator('.svg-flower').first().click();
+  console.log('FLOWER_HANDLER_DEBUG', JSON.stringify(await page.evaluate(() => window.__nebulaFlowerDebug)));
   await expect(page.locator('#bloomCount')).toHaveText('1');
   await page.locator('.svg-flower').first().click();
   await expect(page.locator('#bloomCount')).toHaveText('1');
