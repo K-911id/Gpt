@@ -14,7 +14,7 @@ test('Starfall loads without browser errors and key controls work', async ({ pag
   await page.getByRole('button', { name: /Dance/ }).click();
   await expect(page.locator('#energyText')).toHaveText('95%');
 
-  await page.locator('.svg-flower').first().click();
+  await page.locator('.flower-hit-target').first().click();
   await expect(page.locator('#bloomCount')).toHaveText('1');
   await page.locator('.svg-flower').first().click();
   await expect(page.locator('#bloomCount')).toHaveText('1');
@@ -35,7 +35,7 @@ test('Starfall loads without browser errors and key controls work', async ({ pag
 
 test('saved progress survives reload', async ({ page }) => {
   await page.goto('/');
-  await page.locator('.svg-flower').nth(1).click();
+  await page.locator('.flower-hit-target').nth(1).click();
   await page.reload();
   await expect(page.locator('#bloomCount')).toHaveText('1');
   await expect(page.locator('.svg-flower').nth(1)).toHaveClass(/picked/);
