@@ -74,7 +74,7 @@
 
 
 /* NEBULA 0.7 — original illustrated companion + quest progression */
-.sky>.mochi-actor{display:grid!important}
+.sky>:not(.scene-art):not(.main-island).mochi-actor{display:grid!important}
 .scene-art .mochi-svg{opacity:0!important;pointer-events:none!important}
 .mochi-actor{
  position:absolute;z-index:3;left:47.5%;top:56%;width:clamp(118px,13vw,205px);
