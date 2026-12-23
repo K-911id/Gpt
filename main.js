@@ -31,7 +31,6 @@ document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('cl
 $('character').addEventListener('click',e=>{e.stopPropagation();companion('wave')});
 $('character').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();companion('wave')}});
 function gatherFlower(f){
- window.__nebulaFlowerDebug={stage:'gather',index:f.dataset.flower,before:state.bloom};
  const i=Number(f.dataset.flower),key=state.day+':'+i;
  if(state.flowers.includes(key)){toast('This little bloom has already been gathered today.');return}
  state.flowers.push(key);state.bloom++;$('mood').textContent='Found something lovely';
@@ -41,14 +40,8 @@ function gatherFlower(f){
 // Use a document-level capture handler so flower taps still register if an
 // SVG/browser hit-test resolves to a transparent scene layer above the artwork.
 document.addEventListener('click',e=>{
- let flower=e.target.closest?.('.svg-flower');
- if(!flower){
-  flower=[...document.querySelectorAll('.svg-flower')].find(f=>{
-   const r=f.getBoundingClientRect();
-   return e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8;
-  });
- }
- window.__nebulaFlowerDebug={stage:'document-click',target:e.target?.outerHTML?.slice(0,120),matched:!!flower,x:e.clientX,y:e.clientY};
+ const hit=document.elementFromPoint(e.clientX,e.clientY);
+ const flower=hit?.closest?.('.svg-flower')||e.target.closest?.('.svg-flower');
  if(flower){e.preventDefault();e.stopPropagation();gatherFlower(flower)}
 },true);
 document.querySelectorAll('.svg-flower').forEach(f=>{
