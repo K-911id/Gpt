@@ -14,6 +14,13 @@ test('Starfall loads without browser errors and key controls work', async ({ pag
   await page.getByRole('button', { name: /Dance/ }).click();
   await expect(page.locator('#energyText')).toHaveText('95%');
 
+  const flowerProbe = await page.locator('.svg-flower').first().evaluate(f => {
+    const r = f.getBoundingClientRect();
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const hit = document.elementFromPoint(x, y);
+    return {rect:{x:r.x,y:r.y,w:r.width,h:r.height},pointer:getComputedStyle(f).pointerEvents,hit:hit?.outerHTML?.slice(0,300),targetIsFlower:!!hit?.closest?.('.svg-flower')};
+  });
+  console.log('FLOWER_PROBE', JSON.stringify(flowerProbe));
   await page.locator('.svg-flower').first().click();
   await expect(page.locator('#bloomCount')).toHaveText('1');
   await page.locator('.svg-flower').first().click();
