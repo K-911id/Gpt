@@ -88,7 +88,7 @@ $('catchBtn').addEventListener('click',()=>{
  if(!round.running){$('catcherInstructions').style.display='grid';$('catcherInstructions').innerHTML='✦ Catch 10 stars in 20 seconds ✦<button id="startGame">Start catching</button>'}
 });
 $('endGame').addEventListener('click',()=>{$('catcher').classList.remove('open');stopRound()});
-$('startGame').addEventListener('click',startRound);
+// Start buttons are handled once through the catcher-field delegated listener.
 let audio=null,audioOn=false;
 function toggleAudio(){
  if(!audioOn){
