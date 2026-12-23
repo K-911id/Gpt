@@ -37,8 +37,19 @@ function gatherFlower(f){
  journal('You gathered a tiny Starfall bloom. It smells like warm sunlight.');
  toast('+1 Bloom added to your pocket 🌸');render();save();
 }
+// Use a document-level capture handler so flower taps still register if an
+// SVG/browser hit-test resolves to a transparent scene layer above the artwork.
+document.addEventListener('click',e=>{
+ let flower=e.target.closest?.('.svg-flower');
+ if(!flower){
+  flower=[...document.querySelectorAll('.svg-flower')].find(f=>{
+   const r=f.getBoundingClientRect();
+   return e.clientX>=r.left-8&&e.clientX<=r.right+8&&e.clientY>=r.top-8&&e.clientY<=r.bottom+8;
+  });
+ }
+ if(flower){e.preventDefault();e.stopPropagation();gatherFlower(flower)}
+},true);
 document.querySelectorAll('.svg-flower').forEach(f=>{
- f.addEventListener('click',e=>{e.stopPropagation();gatherFlower(f)});
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gatherFlower(f)}});
 });
 $('cycleBtn').addEventListener('click',()=>{state.phase=(state.phase+1)%3;if(state.phase===0)state.day++;render();save();toast('Time changed: '+$('timeLabel').textContent)});
