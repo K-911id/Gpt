@@ -102,7 +102,7 @@ function spawnStar(){
  const star=document.createElement('button');star.className='target-star';star.type='button';star.textContent=Math.random()>.5?'✦':'✧';star.setAttribute('aria-label','Catch star');
  star.style.left=(5+Math.random()*88)+'%';star.style.top=(8+Math.random()*76)+'%';
  star.addEventListener('click',()=>{if(!round.running)return;round.score++;updateRound();star.remove();if(round.score>=10)stopRound()});
- field.appendChild(star);setTimeout(()=>star.remove(),2600);
+ field.appendChild(star);setTimeout(()=>star.remove(),4200);
 }
 function startRound(){
  if(state.energy<5){toast('Mochi needs a rest before stargazing.');return}
