@@ -37,13 +37,30 @@ function gatherFlower(f){
  journal('You gathered a tiny Starfall bloom. It smells like warm sunlight.');
  toast('+1 Bloom added to your pocket 🌸');render();save();
 }
-// Use a document-level capture handler so flower taps still register if an
-// SVG/browser hit-test resolves to a transparent scene layer above the artwork.
-document.addEventListener('click',e=>{
- const hit=document.elementFromPoint(e.clientX,e.clientY);
- const flower=hit?.closest?.('.svg-flower')||e.target.closest?.('.svg-flower');
- if(flower){e.preventDefault();e.stopPropagation();gatherFlower(flower)}
-},true);
+// HTML hit targets sit above the SVG artwork. Chromium can retarget SVG
+// pointer clicks to the root SVG, so these transparent buttons provide reliable taps.
+const flowerHitLayer=document.createElement('div');
+flowerHitLayer.className='flower-hit-layer';
+$('sky').appendChild(flowerHitLayer);
+const flowerHitTargets=[...document.querySelectorAll('.svg-flower')].map(f=>{
+ const button=document.createElement('button');
+ button.type='button';button.className='flower-hit-target';
+ button.setAttribute('aria-label','Gather bloom');
+ button.addEventListener('click',e=>{e.stopPropagation();gatherFlower(f)});
+ flowerHitLayer.appendChild(button);
+ return {flower:f,button};
+});
+function positionFlowerHitTargets(){
+ const skyRect=$('sky').getBoundingClientRect();
+ flowerHitTargets.forEach(({flower,button})=>{
+  const r=flower.getBoundingClientRect();
+  button.style.left=(r.left-skyRect.left+r.width/2)+'px';
+  button.style.top=(r.top-skyRect.top+r.height/2)+'px';
+ });
+}
+positionFlowerHitTargets();
+requestAnimationFrame(positionFlowerHitTargets);
+window.addEventListener('resize',positionFlowerHitTargets);
 document.querySelectorAll('.svg-flower').forEach(f=>{
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gatherFlower(f)}});
 });
