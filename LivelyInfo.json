@@ -1,0 +1,11 @@
+{
+  "AppVersion": "2.1.0.0",
+  "Title": "NEBULA — Starfall",
+  "Desc": "A little living island in the Aether Archipelago.",
+  "Author": "NEBULA",
+  "License": "Personal use",
+  "Type": 1,
+  "FileName": "index.html",
+  "Arguments": null,
+  "IsAbsolutePath": false
+}
