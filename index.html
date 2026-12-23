@@ -6,7 +6,93 @@
 </head>
 <body>
 <main id="game" class="game">
-<div class="sky" id="sky"><div class="sun-moon" id="celestial"></div><div class="stars" id="stars"></div>
+<div class="sky" id="sky"><svg class="scene-art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<defs>
+ <linearGradient id="skyGlow" x2="0" y2="1"><stop stop-color="#7e9ac5"/><stop offset=".48" stop-color="#c6a8c0"/><stop offset="1" stop-color="#f6c8ad"/></linearGradient>
+ <linearGradient id="islandGrass" x2="0" y2="1"><stop stop-color="#c7dcae"/><stop offset=".45" stop-color="#8fb99b"/><stop offset="1" stop-color="#5e9389"/></linearGradient>
+ <linearGradient id="rock" x2=".2" y2="1"><stop stop-color="#8e9db0"/><stop offset=".55" stop-color="#647c96"/><stop offset="1" stop-color="#405d78"/></linearGradient>
+ <linearGradient id="towerWall"><stop stop-color="#b98fa8"/><stop offset=".45" stop-color="#f8ded4"/><stop offset="1" stop-color="#d6aabd"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#e9a8b6"/><stop offset="1" stop-color="#a86f91"/></linearGradient>
+ <radialGradient id="sunGlow"><stop stop-color="#fff9d9"/><stop offset=".5" stop-color="#ffe5b5"/><stop offset="1" stop-color="#ffe4ba" stop-opacity="0"/></radialGradient>
+ <filter id="softShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+ <filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="900" fill="url(#skyGlow)"/>
+<circle cx="1240" cy="190" r="180" fill="url(#sunGlow)"/><circle cx="1240" cy="190" r="54" fill="#fff1cb"/>
+<g fill="#fff4ee" opacity=".62">
+ <path d="M110 210c10-35 47-51 78-32 17-42 83-43 105 0 39-4 63 21 61 49H98c-5-7 0-15 12-17z"/>
+ <path d="M510 145c11-27 43-36 66-20 17-37 69-36 85 3 30-3 48 17 46 38H499c-2-9 2-16 11-21z" opacity=".7"/>
+ <path d="M1340 340c10-29 42-39 68-20 16-39 77-39 94 3 35-4 57 19 53 42h-230c-3-10 3-19 15-25z" opacity=".65"/>
+</g>
+<g fill="#fff5d8" opacity=".7"><circle cx="210" cy="92" r="3"/><circle cx="330" cy="280" r="2"/><circle cx="920" cy="100" r="3"/><circle cx="1080" cy="250" r="2"/><circle cx="1450" cy="120" r="3"/></g>
+<path d="M0 610 180 420 330 580 520 360 730 610 910 405 1110 600 1320 390 1600 610V900H0Z" fill="#8c9bb6" opacity=".35"/>
+<g opacity=".8">
+ <path d="M90 550q120-110 250-10l-30 70H110z" fill="#879bb0"/>
+ <path d="M1220 480q130-130 270-20l30 90h-300z" fill="#8999b5"/>
+ <path d="M150 545h230l-40 30H180z" fill="#f1c9c5" opacity=".5"/>
+</g>
+<!-- distant floating gardens -->
+<g transform="translate(120 500) scale(.7)"><ellipse cx="180" cy="110" rx="190" ry="26" fill="#526d86" opacity=".25"/><path d="M0 50Q160-20 340 50L295 115 190 160 65 115Z" fill="url(#rock)"/><path d="M-5 48Q160-20 345 48Q250 93 85 84Z" fill="#9dbda0"/><rect x="140" y="-55" width="48" height="112" rx="8" fill="#e9d3d3"/><path d="M130-55l34-60 35 60z" fill="#b57f9d"/><circle cx="164" cy="-90" r="18" fill="#ffe6bd"/></g>
+<g transform="translate(1190 455) scale(.62)"><ellipse cx="180" cy="110" rx="190" ry="26" fill="#526d86" opacity=".25"/><path d="M0 50Q160-20 340 50L295 115 190 160 65 115Z" fill="url(#rock)"/><path d="M-5 48Q160-20 345 48Q250 93 85 84Z" fill="#a4c6a2"/><rect x="140" y="-45" width="48" height="102" rx="8" fill="#e7c9d1"/><path d="M130-45l34-60 35 60z" fill="#a9789d"/></g>
+<!-- main floating island shadow and stone -->
+<ellipse cx="800" cy="780" rx="600" ry="70" fill="#354b70" opacity=".22" filter="url(#softShadow)"/>
+<path d="M190 610Q270 520 430 535Q570 450 730 510Q900 455 1050 520Q1230 470 1400 590L1310 755 1120 840 830 900 530 840 300 750Z" fill="url(#rock)" stroke="#526e83" stroke-width="8"/>
+<path d="M310 650l110 90-40 80 160 35 90-80 100 75 130-100 90 65 120-110 140 20-100 120-250 85H540L370 790Z" fill="#7890a0" opacity=".55"/>
+<path d="M190 610Q260 500 430 535Q570 455 730 510Q900 450 1050 520Q1230 470 1400 590Q1300 690 1110 700Q900 750 680 700Q420 720 190 610Z" fill="url(#islandGrass)" stroke="#d4dfb5" stroke-width="13"/>
+<path d="M260 615Q430 535 560 590Q740 540 890 585Q1110 530 1330 610" fill="none" stroke="#e3e5bd" stroke-width="15" opacity=".65"/>
+<!-- winding path -->
+<path d="M790 690Q700 660 650 620Q610 575 690 555Q760 530 810 560Q870 590 925 570" fill="none" stroke="#f5dfc3" stroke-width="30" stroke-linecap="round"/>
+<path d="M790 690Q700 660 650 620Q610 575 690 555Q760 530 810 560Q870 590 925 570" fill="none" stroke="#fff0d9" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+<!-- observatory -->
+<g transform="translate(890 330)">
+ <ellipse cx="90" cy="290" rx="120" ry="20" fill="#4b6d6c" opacity=".2"/>
+ <rect x="22" y="110" width="138" height="180" rx="12" fill="url(#towerWall)" stroke="#9f7899" stroke-width="9"/>
+ <path d="M8 120 90 35 174 120Z" fill="url(#roof)" stroke="#9f7899" stroke-width="8"/>
+ <path d="M50 38a40 40 0 0 1 80 0v-2H50Z" fill="#e8d4df" stroke="#9f7899" stroke-width="8"/>
+ <path d="M48 40a42 42 0 0 1 84 0" fill="#b5c5d8" stroke="#9f7899" stroke-width="8"/>
+ <path d="M90 0v-38" stroke="#f7e8c9" stroke-width="5"/><path d="M90-40l18 20H72Z" fill="#f6d89d"/>
+ <rect x="76" y="160" width="32" height="55" rx="16" fill="#ffe9b9" stroke="#b58b9c" stroke-width="5" filter="url(#glow)"/>
+ <rect x="67" y="235" width="48" height="55" rx="23" fill="#8d6987" stroke="#a77e96" stroke-width="5"/>
+ <path d="M22 138h138" stroke="#fff0df" stroke-width="7" opacity=".6"/>
+ <g fill="#f8dca7"><circle cx="22" cy="120" r="7"/><circle cx="160" cy="120" r="7"/></g>
+</g>
+<!-- cottage -->
+<g transform="translate(470 455)">
+ <ellipse cx="100" cy="180" rx="130" ry="18" fill="#466b64" opacity=".22"/>
+ <rect x="15" y="55" width="175" height="125" rx="9" fill="#f3d9c8" stroke="#b8879b" stroke-width="8"/>
+ <path d="M-8 65 100-20 215 65Z" fill="url(#roof)" stroke="#a97691" stroke-width="9"/>
+ <path d="M30 64h140" stroke="#ffece0" stroke-width="8"/>
+ <rect x="40" y="91" width="43" height="44" rx="20" fill="#a8c9d4" stroke="#fff1d9" stroke-width="8"/>
+ <rect x="128" y="100" width="38" height="80" rx="18" fill="#9a7188" stroke="#b8879b" stroke-width="5"/>
+ <circle cx="155" cy="140" r="3" fill="#f8dfa7"/>
+ <path d="M0 178h200" stroke="#d2e0b6" stroke-width="12" stroke-linecap="round"/>
+</g>
+<!-- storybook trees -->
+<g stroke-linejoin="round">
+ <g transform="translate(285 475)"><path d="M56 170q-4-75 10-118" stroke="#8a695f" stroke-width="22" fill="none"/><path d="M66 94 25 55M67 75l40-45" stroke="#8a695f" stroke-width="12" fill="none"/><circle cx="42" cy="47" r="48" fill="#739d83" stroke="#d0dfb7" stroke-width="5"/><circle cx="91" cy="31" r="51" fill="#8fb493" stroke="#d0dfb7" stroke-width="5"/><circle cx="80" cy="78" r="42" fill="#5f917e" stroke="#d0dfb7" stroke-width="5"/><circle cx="30" cy="30" r="8" fill="#c6d9a8"/><circle cx="106" cy="15" r="7" fill="#d7e2b4"/></g>
+ <g transform="translate(1190 475) scale(.9)"><path d="M56 170q-4-75 10-118" stroke="#8a695f" stroke-width="22" fill="none"/><path d="M66 94 25 55M67 75l40-45" stroke="#8a695f" stroke-width="12" fill="none"/><circle cx="42" cy="47" r="48" fill="#739d83" stroke="#d0dfb7" stroke-width="5"/><circle cx="91" cy="31" r="51" fill="#8fb493" stroke="#d0dfb7" stroke-width="5"/><circle cx="80" cy="78" r="42" fill="#5f917e" stroke="#d0dfb7" stroke-width="5"/></g>
+</g>
+<!-- flower beds and tiny details -->
+<g fill="#f6c4d7" stroke="#fff0d8" stroke-width="3">
+ <g transform="translate(390 665)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+ <g transform="translate(1100 650)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+ <g transform="translate(1320 635) scale(.7)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+</g>
+<g fill="#f7e2a8"><circle cx="340" cy="680" r="5"/><circle cx="365" cy="700" r="4"/><circle cx="1150" cy="690" r="5"/><circle cx="1260" cy="675" r="4"/><circle cx="740" cy="730" r="5"/></g>
+<!-- little companion -->
+<g class="mochi-svg" transform="translate(760 580)">
+ <ellipse cx="0" cy="95" rx="42" ry="10" fill="#456b70" opacity=".25"/>
+ <path d="M-30 8Q-48-45-26-50Q-4-53-5-15M12-15Q10-52 31-48Q53-42 33 12" fill="#f6e5d9" stroke="#a98291" stroke-width="5"/>
+ <ellipse cx="0" cy="44" rx="43" ry="49" fill="#fff0df" stroke="#b58d9a" stroke-width="5"/>
+ <ellipse cx="-15" cy="38" rx="4" ry="7" fill="#594c61"/><ellipse cx="15" cy="38" rx="4" ry="7" fill="#594c61"/>
+ <ellipse cx="-25" cy="54" rx="9" ry="5" fill="#efaab4" opacity=".8"/><ellipse cx="25" cy="54" rx="9" ry="5" fill="#efaab4" opacity=".8"/>
+ <path d="M-5 55q5 7 10 0" fill="none" stroke="#886977" stroke-width="3" stroke-linecap="round"/>
+ <path d="M-38 75q38 15 76 0l-4 13q-34 15-68 0Z" fill="#d98ca8" stroke="#aa718f" stroke-width="4"/>
+ <path d="M28 80l22 18-18-3" fill="#d98ca8" stroke="#aa718f" stroke-width="3"/>
+</g>
+<!-- firefly lights -->
+<g fill="#fff0bd" filter="url(#glow)"><circle cx="580" cy="360" r="4"/><circle cx="1040" cy="430" r="3"/><circle cx="1370" cy="560" r="4"/><circle cx="270" cy="390" r="3"/></g>
+</svg><div class="sun-moon" id="celestial"></div><div class="stars" id="stars"></div>
 <div class="cloud cloud-a"></div><div class="cloud cloud-b"></div><div class="cloud cloud-c"></div>
 <div class="far-island island-one"><div class="tower tiny"></div><div class="tree tree-a"></div></div><div class="far-island island-two"><div class="tower tiny tower-pink"></div><div class="tree tree-b"></div></div>
 <div class="mountains"></div>
