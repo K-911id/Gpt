@@ -57,3 +57,17 @@
 .sky>:not(.scene-art):not(.main-island).flower-hit-layer{display:block!important;position:absolute;inset:0;z-index:3;pointer-events:none}
 .flower-hit-target{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 .flower-hit-target:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+
+/* NEBULA 0.6 — richer layered details and gentle environmental motion */
+.starfall-details{pointer-events:none}
+.starfall-details .sky-village{filter:drop-shadow(0 8px 7px #425b6650)}
+.starfall-details .mushroom-garden{filter:drop-shadow(0 5px 5px #3d5c5740);transform-box:fill-box;transform-origin:center bottom;animation:gardenSway 4.8s ease-in-out infinite}
+.starfall-details .crystal-cluster{filter:drop-shadow(0 0 8px #d7f6ff88);animation:crystalShimmer 3.6s ease-in-out infinite alternate}
+.starfall-details .hanging-lanterns{filter:drop-shadow(0 0 13px #ffe8b5aa);transform-box:fill-box;transform-origin:top center;animation:lanternSway 5s ease-in-out infinite}
+.starfall-details .petal-glints{animation:petalDrift 6s ease-in-out infinite alternate}
+@keyframes gardenSway{0%,100%{rotate:-1deg}50%{rotate:1.4deg}}
+@keyframes crystalShimmer{from{opacity:.72;filter:drop-shadow(0 0 4px #d7f6ff66)}to{opacity:1;filter:drop-shadow(0 0 14px #d7f6ffcc)}}
+@keyframes lanternSway{0%,100%{rotate:-1.2deg}50%{rotate:1.2deg}}
+@keyframes petalDrift{from{translate:0 0;opacity:.55}to{translate:12px -9px;opacity:1}}
+@media(prefers-reduced-motion:reduce){.starfall-details *{animation:none!important}}
