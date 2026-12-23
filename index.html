@@ -44,7 +44,7 @@
 <path d="M790 690Q700 660 650 620Q610 575 690 555Q760 530 810 560Q870 590 925 570" fill="none" stroke="#f5dfc3" stroke-width="30" stroke-linecap="round"/>
 <path d="M790 690Q700 660 650 620Q610 575 690 555Q760 530 810 560Q870 590 925 570" fill="none" stroke="#fff0d9" stroke-width="5" stroke-linecap="round" opacity=".8"/>
 <!-- observatory -->
-<g transform="translate(890 330)">
+<g id="observatory" transform="translate(890 330)">
  <ellipse cx="90" cy="290" rx="120" ry="20" fill="#4b6d6c" opacity=".2"/>
  <rect x="22" y="110" width="138" height="180" rx="12" fill="url(#towerWall)" stroke="#9f7899" stroke-width="9"/>
  <path d="M8 120 90 35 174 120Z" fill="url(#roof)" stroke="#9f7899" stroke-width="8"/>
@@ -74,13 +74,13 @@
 </g>
 <!-- flower beds and tiny details -->
 <g fill="#f6c4d7" stroke="#fff0d8" stroke-width="3">
- <g transform="translate(390 665)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
- <g transform="translate(1100 650)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
- <g transform="translate(1320 635) scale(.7)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+ <g class="svg-flower" data-flower="0" role="button" tabindex="0" aria-label="Gather bloom" transform="translate(390 665)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+ <g class="svg-flower" data-flower="1" role="button" tabindex="0" aria-label="Gather bloom" transform="translate(1100 650)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
+ <g class="svg-flower" data-flower="2" role="button" tabindex="0" aria-label="Gather bloom" transform="translate(1320 635) scale(.7)"><circle r="9"/><circle cx="-12" cy="0" r="8"/><circle cx="12" cy="0" r="8"/><circle cy="-12" r="8"/><circle cy="12" r="8"/><circle r="4" fill="#ffe6a8"/></g>
 </g>
 <g fill="#f7e2a8"><circle cx="340" cy="680" r="5"/><circle cx="365" cy="700" r="4"/><circle cx="1150" cy="690" r="5"/><circle cx="1260" cy="675" r="4"/><circle cx="740" cy="730" r="5"/></g>
 <!-- little companion -->
-<g class="mochi-svg" transform="translate(760 580)">
+<g id="character" class="mochi-svg" role="button" tabindex="0" aria-label="Mochi" transform="translate(760 580)">
  <ellipse cx="0" cy="95" rx="42" ry="10" fill="#456b70" opacity=".25"/>
  <path d="M-30 8Q-48-45-26-50Q-4-53-5-15M12-15Q10-52 31-48Q53-42 33 12" fill="#f6e5d9" stroke="#a98291" stroke-width="5"/>
  <ellipse cx="0" cy="44" rx="43" ry="49" fill="#fff0df" stroke="#b58d9a" stroke-width="5"/>
