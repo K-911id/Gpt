@@ -21,7 +21,7 @@
 .sky{background:#b9a9c3}
 .sky>.scene-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
 .sky>:not(.scene-art):not(.main-island){display:none!important}
-.sky>.main-island{display:block!important;position:absolute;inset:0;width:100%;height:100%;min-height:0;left:0;bottom:0;transform:none;opacity:0;pointer-events:auto;z-index:2}
+.sky>.main-island{display:block!important;position:absolute;inset:0;width:100%;height:100%;min-height:0;left:0;bottom:0;transform:none;opacity:0;pointer-events:none;z-index:2}
 .sky>.main-island>*{display:none!important}
 .scene-art .mochi-svg{transform-box:fill-box;transform-origin:center bottom;animation:mochiFloat 2.8s ease-in-out infinite}
 @keyframes mochiFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
@@ -33,3 +33,19 @@
 .topbar{background:linear-gradient(#27395777,transparent)}
 .bottom-bar{background:linear-gradient(transparent,#273957cc)}
 @media(max-width:760px){.sky>.scene-art{width:auto;min-width:100%;height:100%;left:50%;transform:translateX(-50%)}}
+
+/* 0.5 interaction bridge: visible SVG objects are the actual game objects */
+.scene-art{pointer-events:auto}
+.scene-art .mochi-svg{cursor:pointer;transform-box:fill-box;transform-origin:center bottom;transition:transform .7s cubic-bezier(.2,.8,.2,1),filter .25s}
+.scene-art .mochi-svg:focus-visible{outline:none;filter:drop-shadow(0 0 12px #fff)}
+.scene-art .mochi-svg.is-dancing{animation:mochiDance .42s ease-in-out 4}
+.scene-art .mochi-svg.is-resting{animation:mochiRest 2s ease-in-out}
+@keyframes mochiDance{0%,100%{translate:0 0}50%{translate:0 -22px;rotate:8deg}}
+@keyframes mochiRest{0%,100%{translate:0 0}50%{translate:0 8px;scale:.96}}
+.scene-art .svg-flower{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:opacity .25s,filter .25s}
+.scene-art .svg-flower:hover{filter:drop-shadow(0 0 9px #fff3c4);scale:1.18}
+.scene-art .svg-flower:focus-visible{outline:none;filter:drop-shadow(0 0 12px white)}
+.scene-art .svg-flower.picked{opacity:.22;pointer-events:none}
+#observatory{transition:filter .5s}
+#observatory.restored{filter:drop-shadow(0 0 18px #ffe7a8) brightness(1.18)}
+#observatory.restored rect[fill="#ffe9b9"]{fill:#fff8d2}
