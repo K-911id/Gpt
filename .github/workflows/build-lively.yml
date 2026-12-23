@@ -40,7 +40,7 @@ jobs:
           }
           JSON
           cd dist/nebula-starfall
-          zip -r ../../NEBULA-Starfall-Lively.zip .
+          zip -r ../NEBULA-Starfall-Lively.zip .
       - name: Upload ready-to-import ZIP
         uses: actions/upload-artifact@v4
         with:
