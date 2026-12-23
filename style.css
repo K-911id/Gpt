@@ -52,3 +52,8 @@
 
 /* QA fix: SVG flower groups must remain hit-testable in Chromium/Lively. */
 .scene-art .svg-flower,.scene-art .svg-flower *{pointer-events:all;cursor:pointer}
+
+/* Reliable transparent HTML click targets aligned to the visible SVG flowers. */
+.sky>.flower-hit-layer{display:block!important;position:absolute;inset:0;z-index:3;pointer-events:none}
+.flower-hit-target{position:absolute;width:48px;height:48px;transform:translate(-50%,-50%);padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;pointer-events:auto;touch-action:manipulation}
+.flower-hit-target:focus-visible{outline:2px solid #fff;outline-offset:2px}
