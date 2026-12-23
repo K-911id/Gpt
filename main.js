@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $=id=>document.getElementById(id);
-const defaults={dust:0,cloud:0,bloom:0,energy:82,day:1,phase:0,unlocked:false,flowers:[]};
+const defaults={dust:0,cloud:0,bloom:0,starsCaught:0,questRewards:[],energy:82,day:1,phase:0,unlocked:false,flowers:[]};
 let state={...defaults};
 try{state={...defaults,...JSON.parse(localStorage.getItem('nebula-starfall-save')||'{}')}}catch{}
 const save=()=>{try{localStorage.setItem('nebula-starfall-save',JSON.stringify(state))}catch{}};
@@ -10,6 +10,8 @@ const toast=message=>{const el=$('toast');el.textContent=message;el.classList.ad
 const journal=message=>$('journal').textContent=message;
 const render=()=>{
  $('dust').textContent=state.dust;$('dustCount').textContent=state.dust;$('cloudCount').textContent=state.cloud;$('bloomCount').textContent=state.bloom;
+ $('bloomQuestCount').textContent=Math.min(state.bloom,3)+'/3';$('bloomQuestBar').style.width=Math.min(100,state.bloom/3*100)+'%';$('claimBloom').disabled=state.bloom<3||state.questRewards.includes('bloom');$('claimBloom').textContent=state.questRewards.includes('bloom')?'✓ Bloom reward claimed':'Claim +12 Stardust';
+ $('starQuestCount').textContent=Math.min(state.starsCaught,10)+'/10';$('starQuestBar').style.width=Math.min(100,state.starsCaught/10*100)+'%';$('claimStars').disabled=state.starsCaught<10||state.questRewards.includes('stars');$('claimStars').textContent=state.questRewards.includes('stars')?'✓ Star reward claimed':'Claim +20 Stardust';
  $('energyText').textContent=state.energy+'%';$('energyBar').style.width=state.energy+'%';
  $('unlockBtn').disabled=state.unlocked||state.dust<30;
  $('unlockBtn').textContent=state.unlocked?'✓ Observatory restored':'Unlock · 30 Stardust';
@@ -21,15 +23,15 @@ const render=()=>{
  document.querySelectorAll('.svg-flower').forEach((f,i)=>f.classList.toggle('picked',state.flowers.includes(state.day+':'+i)));
 };
 function companion(action){
- const c=$('character');c.classList.remove('is-dancing','is-resting');void c.getBBox();
+ const c=$('mochiActor');c.classList.remove('is-dancing','is-resting','is-waving');void c.offsetWidth;
  if(action==='rest'){state.energy=Math.min(100,state.energy+22);c.classList.add('is-resting');$('mood').textContent='Feeling peaceful';journal('Mochi curls up beneath the warm island light.');toast('Mochi rested. +22 energy ♡')}
  else if(action==='dance'){state.energy=Math.max(0,state.energy-5);c.classList.add('is-dancing');$('mood').textContent='Overjoyed';journal('Little feet make a rhythm on the old stone path.');toast('A tiny happy dance!')}
- else{$('mood').textContent='Happy to see you';journal('Mochi turns toward you with a bright little smile.');toast('Mochi waves hello ♡')}
+ else{c.classList.add('is-waving');$('mood').textContent='Happy to see you';journal('Mochi turns toward you with a bright little smile.');toast('Mochi waves hello ♡')}
  render();save();
 }
 document.querySelectorAll('[data-action]').forEach(btn=>btn.addEventListener('click',()=>companion(btn.dataset.action)));
-$('character').addEventListener('click',e=>{e.stopPropagation();companion('wave')});
-$('character').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();companion('wave')}});
+$('mochiActor').addEventListener('click',e=>{e.stopPropagation();companion('wave')});
+$('mochiActor').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();companion('wave')}});
 function gatherFlower(f){
  const i=Number(f.dataset.flower),key=state.day+':'+i;
  if(state.flowers.includes(key)){toast('This little bloom has already been gathered today.');return}
@@ -65,6 +67,8 @@ document.querySelectorAll('.svg-flower').forEach(f=>{
  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();gatherFlower(f)}});
 });
 $('cycleBtn').addEventListener('click',()=>{state.phase=(state.phase+1)%3;if(state.phase===0)state.day++;render();save();toast('Time changed: '+$('timeLabel').textContent)});
+$('claimBloom').addEventListener('click',()=>{if(state.bloom<3||state.questRewards.includes('bloom'))return;state.questRewards.push('bloom');state.dust+=12;journal('Three Starfall blooms have been gathered. Their light becomes 12 Stardust.');render();save();toast('Quest complete: +12 Stardust ✧')});
+$('claimStars').addEventListener('click',()=>{if(state.starsCaught<10||state.questRewards.includes('stars'))return;state.questRewards.push('stars');state.dust+=20;journal('Ten stars caught! Their glow adds 20 Stardust to your pocket.');render();save();toast('Quest complete: +20 Stardust ✧')});
 $('unlockBtn').addEventListener('click',()=>{
  if(state.unlocked||state.dust<30)return;
  state.dust-=30;state.unlocked=true;
@@ -91,7 +95,7 @@ function stopRound(){
  field.querySelectorAll('.target-star').forEach(n=>n.remove());
  $('catcherInstructions').innerHTML='✧ Round complete! You caught '+round.score+' stars.<br><button id="startGame">Play again</button>';
  $('catcherInstructions').style.display='grid';
- if(round.score){state.dust+=round.score;state.energy=Math.max(0,state.energy-Math.ceil(round.score/3));journal('You caught '+round.score+' little stars. Their light is safely tucked in your pocket.');render();save();toast('+'+round.score+' Stardust collected!')}
+ if(round.score){state.dust+=round.score;state.starsCaught+=round.score;state.energy=Math.max(0,state.energy-Math.ceil(round.score/3));journal('You caught '+round.score+' little stars. Their light is safely tucked in your pocket.');render();save();toast('+'+round.score+' Stardust collected!')}
 }
 function spawnStar(){
  if(!round.running)return;
@@ -130,13 +134,13 @@ $('soundBtn').addEventListener('click',toggleAudio);
 setInterval(()=>{if(document.hidden)return;state.cloud++;render();save()},60000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&audioOn)toggleAudio()});
 // Click open scenery to move the same visible SVG Mochi, never the hidden legacy island.
-const scene=$('sky'),character=$('character');
+const scene=$('sky'),character=$('mochiActor');
 scene.addEventListener('click',e=>{
- if(e.target.closest('button,.svg-flower,.mochi-svg,.panel,.catcher'))return;
+ if(e.target.closest('button,.svg-flower,.mochi-svg,.mochi-actor,.panel,.catcher'))return;
  const rect=scene.getBoundingClientRect();
  const x=Math.max(300,Math.min(1320,((e.clientX-rect.left)/rect.width)*1600));
- character.setAttribute('transform','translate('+x.toFixed(0)+' 580)');
- character.classList.remove('is-dancing','is-resting');
+ character.style.left=(x/1600*100).toFixed(2)+'%';
+ character.classList.remove('is-dancing','is-resting','is-waving');character.classList.add('is-walking');setTimeout(()=>character.classList.remove('is-walking'),1100);
  $('mood').textContent='Exploring Starfall';journal('Mochi is exploring a new corner of the island.');
 });
 let meteorTimer=setInterval(()=>{
